@@ -66,6 +66,10 @@ Runtime is long (well over 30 minutes observed while two runs shared one laptop)
 CSVs are written only at the end. Thread oversubscription is a suspected, untested cause; setting
 `OMP_NUM_THREADS=1` is worth timing. Run it in the background.
 
+To limit thread contention, prefix the run with
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 LOKY_MAX_CPU_COUNT=4`.
+Its effect on runtime has not been measured yet.
+
 To add a dependency, use `uv add <package>==<version>` and keep `uv.lock` with the change.
 
 ## Outputs
