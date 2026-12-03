@@ -71,3 +71,6 @@ Run in both directions. Report AUC, accuracy, recall, specificity, Brier, and ob
 5. The cohort is referred, symptomatic patients; nothing here supports a screening claim.
 6. Seed and fold ranges describe resampling variability on these 918 rows. They are not confidence intervals for a new population.
 7. Hypotheses came after profiling, so this is a structured exploration, not a preregistration.
+
+## Deviations
+- **2026-12-03, initial run at reduced size** (set before any results were seen): S1 and S3 use 30 seeds instead of 200; S2 uses 6 repeats of 5-fold (30 fits per cell) instead of 20. S4 is unchanged. Hypotheses and rejection rules are unchanged; verdicts from this run are provisional until the full run.

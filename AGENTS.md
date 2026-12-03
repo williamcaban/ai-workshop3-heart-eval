@@ -54,6 +54,9 @@ shasum -a 256 /path/to/heart.csv
 
 Expected: `948420b084d8a3a0ca42b8419fce9aee175879e43f8aedf712377899a67aa49b`
 
+**Sizes.** Initial runs add `--seeds 30 --repeats 6`; omit both for the full design (200 and 20).
+The sizes used are written to `config.json` in the output folder. `log.txt` prints every 5th seed.
+
 **Run.** Check first that no other run is active (`pgrep -fl run.py`). The output folder must exist
 and should be outside the repository.
 
@@ -62,7 +65,7 @@ mkdir -p /tmp/heart-out && uv run --locked python run.py /path/to/heart.csv /tmp
 ```
 
 Runtime is long (well over 30 minutes observed while two runs shared one laptop), mostly from the
-500-tree forest refitted across 200 seeds. `log.txt` shows `seed 0/50/100/150`, then `age ...`.
+500-tree forest refitted across 200 seeds. `log.txt` shows seed progress, then `age ...`.
 CSVs are written only at the end. Thread oversubscription is a suspected, untested cause; setting
 `OMP_NUM_THREADS=1` is worth timing. Run it in the background.
 

@@ -1,5 +1,8 @@
-"""Workshop 3 evaluation scenarios. Usage: python run.py path/to/heart.csv outdir"""
-import sys, warnings
+"""Workshop 3 evaluation scenarios. Usage: python run.py path/to/heart.csv outdir [--seeds N] [--repeats R]
+
+Defaults are the full design (200 seeds, 20 repeats of 5-fold). Initial runs use --seeds 30 --repeats 6.
+"""
+import argparse, json, warnings
 import numpy as np, pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
@@ -55,14 +58,16 @@ def best_threshold(y, p, r):
     return grid[np.argmin([cost(y, p >= t, r) for t in grid])]
 
 
-def main(path, out):
+def main(path, out, seeds=200, repeats=20):
+    with open(f"{out}/config.json", "w") as f:
+        json.dump({"seeds": seeds, "repeats": repeats}, f)
     d = pd.read_csv(path)
     y = d.HeartDisease.to_numpy()
     X = {a: prep(d, a) for a in ["clean", "raw"]}
     idx = np.arange(len(d))
 
     s1, s3 = [], []
-    for seed in range(200):
+    for seed in range(seeds):
         tr, te = train_test_split(idx, test_size=0.2, stratify=y, random_state=seed)
         for name, est in models().items():
             for arm in ["clean", "raw"]:
@@ -89,14 +94,14 @@ def main(path, out):
             h = np.ones(len(te), bool)
             s3.append(dict(seed=seed, model="all_pos", r=r, rule="all_pos", t=0, cost=cost(y[te], h, r),
                            acc=y[te].mean(), fnr=0.0, fpr=1.0, cost10=0.9))
-        if seed % 50 == 0:
+        if seed % 5 == 0:
             print("seed", seed, flush=True)
 
     s2 = []
     old = (d.Age >= 55).to_numpy()
     for target, mask in [(">=55", old), ("<55", ~old)]:
         tgt, other = idx[mask], idx[~mask]
-        cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=20, random_state=0)
+        cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=repeats, random_state=0)
         for fold, (a, b) in enumerate(cv.split(tgt, y[tgt])):
             rng = np.random.default_rng(fold)
             te, within = tgt[b], tgt[a]
@@ -154,4 +159,10 @@ def main(path, out):
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore", category=UserWarning)
-    main(sys.argv[1], sys.argv[2])
+    ap = argparse.ArgumentParser()
+    ap.add_argument("path")
+    ap.add_argument("out")
+    ap.add_argument("--seeds", type=int, default=200)
+    ap.add_argument("--repeats", type=int, default=20)
+    a = ap.parse_args()
+    main(a.path, a.out, a.seeds, a.repeats)
