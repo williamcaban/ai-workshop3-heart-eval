@@ -34,7 +34,7 @@ and limits. Read it before changing anything. If this file and `run.py` disagree
 | `design.md` | Experiment design |
 | `run.py` | All scenarios; writes CSVs and prints summaries |
 | `plot.py` | Figures and hypothesis numbers from a run folder |
-| `results-n30/` | Initial run: figures, verdicts, logs (CSVs stay local) |
+| `results-n30/`, `results-full/` | Initial and full runs: figures, verdicts, logs (CSVs stay local) |
 | `pyproject.toml`, `.python-version`, `uv.lock` | Locked environment |
 | `.venv/` | Local environment, git-ignored |
 
@@ -67,14 +67,13 @@ and should be outside the repository.
 mkdir -p /tmp/heart-out && uv run --locked python run.py /path/to/heart.csv /tmp/heart-out > /tmp/heart-out/log.txt 2>&1
 ```
 
-Runtime is long (well over 30 minutes observed while two runs shared one laptop), mostly from the
-500-tree forest refitted across 200 seeds. With `2>&1`, the bars are written into `log.txt`.
-CSVs are written only at the end. Thread oversubscription is a suspected, untested cause; setting
-`OMP_NUM_THREADS=1` is worth timing. Run it in the background.
+With the thread limits below, the full run took about 20 minutes on a 10-core laptop that was
+also running another copy; without them it was far slower. Most time is the 500-tree forest. With `2>&1`, the bars are written into `log.txt`.
+CSVs are written only at the end. Run it in the background.
 
 To limit thread contention, prefix the run with
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 LOKY_MAX_CPU_COUNT=4`.
-Its effect on runtime has not been measured yet.
+Load from other processes also varied, so the exact speed-up is not measured.
 
 To add a dependency, use `uv add <package>==<version>` and keep `uv.lock` with the change.
 
@@ -93,20 +92,19 @@ Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`
 
 ## Status (2026-12-03)
 
-- Done: design, `run.py`, locked environment, initial run (`--seeds 30 --repeats 6`), `plot.py`,
-  figures and provisional hypothesis verdicts in [results-n30/RESULTS.md](results-n30/RESULTS.md).
-- Drafted: workshop deliverables in [DELIVERABLES.md](DELIVERABLES.md), based on the initial run;
+- Done: design, `run.py`, `plot.py`, locked environment, initial run (`results-n30/`) and full run
+  (`results-full/`: figures and verdicts).
+- Drafted: workshop deliverables in [DELIVERABLES.md](DELIVERABLES.md), updated to the full run;
   the author has not yet reviewed them.
-- **Not done:** the full-size run.
 - This folder is its own public git repository. Do not add data, credentials, machine paths or
   personal details.
 
 ## Next steps
 
-1. Run the full design (omit `--seeds` and `--repeats`), then
-   `uv run --locked python plot.py <rundir> <figdir>`.
-2. Re-check H1-H6 against the rejection rules in `design.md`; H1 and H4 at 20:1 are near their limits.
-3. Update the numbers and verdicts quoted in `DELIVERABLES.md` from the full run.
+1. Author review of `DELIVERABLES.md`.
+2. Optional: verify the inferred source blocks against the original UCI files; give S4 a spread
+   (for example by bootstrapping each held-out block); state which threshold rule H4 refers to as
+   a dated deviation note.
 
 ## Rules for interpretation
 

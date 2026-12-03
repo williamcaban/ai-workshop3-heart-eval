@@ -74,3 +74,4 @@ Run in both directions. Report AUC, accuracy, recall, specificity, Brier, and ob
 
 ## Deviations
 - **2026-12-03, initial run at reduced size** (set before any results were seen): S1 and S3 use 30 seeds instead of 200; S2 uses 6 repeats of 5-fold (30 fits per cell) instead of 20. S4 is unchanged. Hypotheses and rejection rules are unchanged; verdicts from this run are provisional until the full run.
+- **2026-12-03, full run completed** at the designed size (200 seeds; 20 x 5 folds). The H4 rule does not name a threshold rule for "best model"; both readings are reported in `results-full/RESULTS.md`.

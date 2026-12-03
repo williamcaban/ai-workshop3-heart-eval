@@ -1,0 +1,11 @@
+H1 95% seed range of accuracy {'hgb': 0.0816, 'logreg': 0.0869, 'rf': 0.0923}
+H2 logreg AUC loss -0.0092 obs-pred 0.071
+H2 rf AUC loss -0.0106 obs-pred 0.0856
+H2 hgb AUC loss -0.0307 obs-pred 0.0748
+H3 model gap at 0.5 0.0626 tuning saves {'logreg': 0.1255, 'rf': 0.0891, 'hgb': 0.1332}
+H4 r 10 best tuned saving vs everyone positive 0.2664
+H4 r 20 best tuned saving vs everyone positive 0.1768
+H5 logreg S1 0.9215 blocks 0.8675 raw gain S1 0.0026 blocks -0.0017
+H5 rf S1 0.9266 blocks 0.8605 raw gain S1 0.0037 blocks -0.0004
+H5 hgb S1 0.9195 blocks 0.8281 raw gain S1 0.0067 blocks -0.0003
+H6 {'hgb': {'recall_F': 0.6873, 'recall_M': 0.9082}, 'logreg': {'recall_F': 0.6891, 'recall_M': 0.9026}, 'rf': {'recall_F': 0.7893, 'recall_M': 0.9193}}
