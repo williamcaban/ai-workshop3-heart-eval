@@ -4,8 +4,9 @@ A coursework experiment on the Kaggle Heart Failure Prediction dataset
 (`fedesoriano/heart-failure-prediction`, 918 rows). The prediction task and models stay fixed;
 only the evaluation design changes.
 
-> **Coursework exploration.** Results come from the full design (200 seeds; 20 x 5 folds). The
-> reduced initial run is kept in `results-n30/`.
+> **Coursework exploration.** A team class exercise, delivered and presented on 2026-12-03.
+> Results come from the full design (200 seeds; 20 x 5 folds). The reduced initial run is kept in
+> `results-n30/`.
 
 | Scenario | Design |
 |---|---|
@@ -43,7 +44,7 @@ mkdir -p /tmp/heart-figs && uv run --locked python plot.py results-full /tmp/hea
 
 ## More
 
-- [DELIVERABLES.md](DELIVERABLES.md): draft written interpretation
+- [DELIVERABLES.md](DELIVERABLES.md): written interpretation
 - [design.md](design.md): data profile, models, scenarios, hypotheses and limits
 - [AGENTS.md](AGENTS.md): how to run and continue the work
 

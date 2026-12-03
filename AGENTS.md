@@ -110,19 +110,18 @@ Authority: [results-full/RESULTS.md](results-full/RESULTS.md) and the CSVs besid
 
 - Done: design, `run.py`, `plot.py`, locked environment, initial run (`results-n30/`) and full run
   (`results-full/`: figures and verdicts).
-- Drafted: workshop deliverables in [DELIVERABLES.md](DELIVERABLES.md), updated to the full run;
-  the author has not yet reviewed them.
+- Delivered: the workshop was a team class exercise, delivered and presented on 2026-12-03.
+  [DELIVERABLES.md](DELIVERABLES.md) holds this repository's written interpretation, based on the full
+  run. Nothing further is due for the class.
 - This folder is its own public git repository. Do not add data, credentials, machine paths or
   personal details.
 
 ## Next steps
 
-1. Finish the author review of `DELIVERABLES.md`. Open points, for the author: agreement with
-   the clinical reflection, how to justify the 5:1 ratio, submission format, and the AI-use
-   disclosure. Scenario 2's feature discussion is hypothesis only (not analysed).
-2. Optional: verify the inferred source blocks against the original UCI files; give S4 a spread
-   (for example by bootstrapping each held-out block); state which threshold rule H4 refers to as
-   a dated deviation note.
+None required. Optional, if the work is continued: verify the inferred source blocks against the
+original UCI files; give S4 a spread (for example by bootstrapping each held-out block); state which
+threshold rule H4 refers to as a dated deviation note; analyse individual features before claiming
+anything about age-group transfer (Scenario 2's feature discussion is hypothesis only).
 
 ## Rules for interpretation
 
