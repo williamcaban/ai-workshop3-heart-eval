@@ -2,7 +2,7 @@
 title: AI Workshop 3 - How evaluation design changes conclusions (Heart Failure Prediction)
 type: project-state
 workspace: phd-aai
-visibility: private
+visibility: public
 tokens: ~2000
 tags: [coursework, evaluation-design, distribution-shift, cost-sensitive]
 refs: []

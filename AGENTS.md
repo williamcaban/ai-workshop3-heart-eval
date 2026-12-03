@@ -90,8 +90,8 @@ Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`
 - Done: design, `run.py`, locked environment.
 - **Not done:** no completed run has been checked, no results recorded, no figures, no written
   interpretation. Treat every hypothesis as untested.
-- This folder is its own git repository, published privately. It sits inside a parent knowledge-base
-  repository on the author's machine.
+- This folder is its own public git repository. Do not add data, credentials, machine paths or
+  personal details.
 
 ## Next steps
 
