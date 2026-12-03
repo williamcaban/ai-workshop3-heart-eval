@@ -56,6 +56,9 @@ shasum -a 256 /path/to/heart.csv
 
 Expected: `948420b084d8a3a0ca42b8419fce9aee175879e43f8aedf712377899a67aa49b`
 
+**Rebuild figures without the data:** `uv run --locked python plot.py results-full <figdir>`
+(the folder must exist).
+
 **Sizes.** Initial runs add `--seeds 30 --repeats 6`; omit both for the full design (200 and 20).
 The sizes used are written to `config.json` in the output folder. Progress bars (one per stage) go
 to stderr; omit the `2>&1` redirect to watch them in the terminal.
@@ -90,6 +93,19 @@ To add a dependency, use `uv add <package>==<version>` and keep `uv.lock` with t
 Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`. S2 and S3 use
 `clean` only. `all_pos` in `s3.csv` is the everyone-positive baseline.
 
+## Key results (full run)
+
+Authority: [results-full/RESULTS.md](results-full/RESULTS.md) and the CSVs beside it.
+
+| ID | Verdict | Headline numbers |
+|---|---|---|
+| H1 | Not rejected | Accuracy 0.858-0.865; 95% of seeds span 0.082-0.092 |
+| H2 | Not rejected | Patients 55+: no AUC loss; young-trained models underestimate risk by 0.071-0.086 |
+| H3 | Not rejected | At 5:1, model gap at 0.5 is 0.063; tuning saves 0.089-0.133 |
+| H4 | Rejected (on 10:1) | Best tuned saving 26.6% at 10:1; at 20:1 the reading depends on the threshold rule |
+| H5 | Not rejected, weakly | Block AUC 0.83-0.87 vs 0.92-0.93; raw-zero effects under 0.007 |
+| H6 | Not rejected | Recall women 0.69-0.79, men 0.90-0.92 |
+
 ## Status (2026-12-03)
 
 - Done: design, `run.py`, `plot.py`, locked environment, initial run (`results-n30/`) and full run
@@ -101,7 +117,9 @@ Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`
 
 ## Next steps
 
-1. Author review of `DELIVERABLES.md`.
+1. Finish the author review of `DELIVERABLES.md`. Open points, for the author: agreement with
+   the clinical reflection, how to justify the 5:1 ratio, submission format, and the AI-use
+   disclosure. Scenario 2's feature discussion is hypothesis only (not analysed).
 2. Optional: verify the inferred source blocks against the original UCI files; give S4 a spread
    (for example by bootstrapping each held-out block); state which threshold rule H4 refers to as
    a dated deviation note.
