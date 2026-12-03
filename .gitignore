@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *.csv
+# aggregated run metrics (no patient rows) are tracked
+!results-*/s[1-4].csv
+!results-*/s2_naive.csv
 *.log
 out/
 .DS_Store

@@ -34,7 +34,7 @@ and limits. Read it before changing anything. If this file and `run.py` disagree
 | `design.md` | Experiment design |
 | `run.py` | All scenarios; writes CSVs and prints summaries |
 | `plot.py` | Figures and hypothesis numbers from a run folder |
-| `results-n30/`, `results-full/` | Initial and full runs: figures, verdicts, logs (CSVs stay local) |
+| `results-n30/`, `results-full/` | Initial and full runs: figures, verdicts, logs and per-split metric CSVs |
 | `pyproject.toml`, `.python-version`, `uv.lock` | Locked environment |
 | `.venv/` | Local environment, git-ignored |
 
@@ -48,7 +48,7 @@ uv sync --locked
 
 **Data.** Kaggle `fedesoriano/heart-failure-prediction`, file `heart.csv` (918 rows). It is not in
 the repository. Ask the author for it, or for permission before downloading. Never commit it
-(`.gitignore` excludes `*.csv`); keeping it outside the repository is preferred. Verify it:
+(`.gitignore` excludes `*.csv` except the run metrics in `results-*/`); keeping it outside the repository is preferred. Verify it:
 
 ```bash
 shasum -a 256 /path/to/heart.csv
