@@ -4,8 +4,8 @@ A coursework experiment on the Kaggle Heart Failure Prediction dataset
 (`fedesoriano/heart-failure-prediction`, 918 rows). The prediction task and models stay fixed;
 only the evaluation design changes.
 
-> **Preliminary.** The design and code are here. There are no results yet: no run has been
-> completed and checked, and no hypothesis has been tested.
+> **Preliminary.** Results come from a reduced initial run (30 seeds; 6 x 5 folds). Hypothesis
+> verdicts are provisional until the full-size run.
 
 | Scenario | Design |
 |---|---|
@@ -13,6 +13,17 @@ only the evaluation design changes.
 | Age shift | Same test patients, training drawn from within or across age groups |
 | Cost-weighted | Missed cases cost more than false alarms; three threshold rules |
 | Source shift (extension) | Leave one inferred source block out |
+
+## Initial results
+
+[Provisional verdicts](results-n30/RESULTS.md)
+
+![Scenario 1](results-n30/s1_standard.png)
+![Scenario 2](results-n30/s2_age_shift.png)
+![Scenario 3](results-n30/s3_cost.png)
+![Scenario 4](results-n30/s4_source_shift.png)
+
+## More
 
 - [design.md](design.md): data profile, models, scenarios, hypotheses and limits
 - [AGENTS.md](AGENTS.md): how to run and continue the work

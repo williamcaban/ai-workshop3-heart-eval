@@ -4,6 +4,7 @@ Defaults are the full design (200 seeds, 20 repeats of 5-fold). Initial runs use
 """
 import argparse, json, warnings
 import numpy as np, pandas as pd
+from tqdm import tqdm
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
@@ -67,7 +68,7 @@ def main(path, out, seeds=200, repeats=20):
     idx = np.arange(len(d))
 
     s1, s3 = [], []
-    for seed in range(seeds):
+    for seed in tqdm(range(seeds), desc="S1+S3 seeds", unit="seed"):
         tr, te = train_test_split(idx, test_size=0.2, stratify=y, random_state=seed)
         for name, est in models().items():
             for arm in ["clean", "raw"]:
@@ -94,11 +95,10 @@ def main(path, out, seeds=200, repeats=20):
             h = np.ones(len(te), bool)
             s3.append(dict(seed=seed, model="all_pos", r=r, rule="all_pos", t=0, cost=cost(y[te], h, r),
                            acc=y[te].mean(), fnr=0.0, fpr=1.0, cost10=0.9))
-        if seed % 5 == 0:
-            print("seed", seed, flush=True)
 
     s2 = []
     old = (d.Age >= 55).to_numpy()
+    bar = tqdm(total=2 * 5 * repeats, desc="S2 age folds", unit="fold")
     for target, mask in [(">=55", old), ("<55", ~old)]:
         tgt, other = idx[mask], idx[~mask]
         cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=repeats, random_state=0)
@@ -114,7 +114,8 @@ def main(path, out, seeds=200, repeats=20):
                     p = pipe(est).fit(X["clean"].iloc[tr], y[tr]).predict_proba(X["clean"].iloc[te])[:, 1]
                     s2.append(dict(target=target, source=src, model=name, fold=fold, n_train=n,
                                    **metrics(y[te], p)))
-        print("age", target, flush=True)
+            bar.update()
+    bar.close()
 
     naive = []
     for label, trm in [("train<55,test>=55", ~old), ("train>=55,test<55", old)]:
@@ -124,7 +125,7 @@ def main(path, out, seeds=200, repeats=20):
 
     s4 = []
     bounds = {"A": (0, 293), "B": (293, 416), "C": (416, 616), "D": (616, 918)}
-    for block, (lo, hi) in bounds.items():
+    for block, (lo, hi) in tqdm(bounds.items(), desc="S4 blocks", unit="block"):
         te, tr = idx[lo:hi], np.r_[idx[:lo], idx[hi:]]
         for arm in ["clean", "raw"]:
             for name, est in models().items():

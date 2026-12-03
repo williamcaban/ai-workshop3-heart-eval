@@ -33,6 +33,8 @@ and limits. Read it before changing anything. If this file and `run.py` disagree
 |---|---|
 | `design.md` | Experiment design |
 | `run.py` | All scenarios; writes CSVs and prints summaries |
+| `plot.py` | Figures and hypothesis numbers from a run folder |
+| `results-n30/` | Initial run: figures, verdicts, logs (CSVs stay local) |
 | `pyproject.toml`, `.python-version`, `uv.lock` | Locked environment |
 | `.venv/` | Local environment, git-ignored |
 
@@ -55,7 +57,8 @@ shasum -a 256 /path/to/heart.csv
 Expected: `948420b084d8a3a0ca42b8419fce9aee175879e43f8aedf712377899a67aa49b`
 
 **Sizes.** Initial runs add `--seeds 30 --repeats 6`; omit both for the full design (200 and 20).
-The sizes used are written to `config.json` in the output folder. `log.txt` prints every 5th seed.
+The sizes used are written to `config.json` in the output folder. Progress bars (one per stage) go
+to stderr; omit the `2>&1` redirect to watch them in the terminal.
 
 **Run.** Check first that no other run is active (`pgrep -fl run.py`). The output folder must exist
 and should be outside the repository.
@@ -65,7 +68,7 @@ mkdir -p /tmp/heart-out && uv run --locked python run.py /path/to/heart.csv /tmp
 ```
 
 Runtime is long (well over 30 minutes observed while two runs shared one laptop), mostly from the
-500-tree forest refitted across 200 seeds. `log.txt` shows seed progress, then `age ...`.
+500-tree forest refitted across 200 seeds. With `2>&1`, the bars are written into `log.txt`.
 CSVs are written only at the end. Thread oversubscription is a suspected, untested cause; setting
 `OMP_NUM_THREADS=1` is worth timing. Run it in the background.
 
@@ -90,22 +93,18 @@ Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`
 
 ## Status (2026-12-03)
 
-- Done: design, `run.py`, locked environment.
-- **Not done:** no completed run has been checked, no results recorded, no figures, no written
-  interpretation. Treat every hypothesis as untested.
+- Done: design, `run.py`, locked environment, initial run (`--seeds 30 --repeats 6`), `plot.py`,
+  figures and provisional hypothesis verdicts in [results-n30/RESULTS.md](results-n30/RESULTS.md).
+- **Not done:** the full-size run and the written workshop deliverables.
 - This folder is its own public git repository. Do not add data, credentials, machine paths or
   personal details.
 
 ## Next steps
 
-1. Finish one run and confirm the data checksum.
-2. Plot, from the CSVs, with a `plot.py` in this folder:
-   - S1: distribution of accuracy over seeds per model, with the all-positive baseline; recall by sex.
-   - S2: AUC and observed-minus-predicted risk by training source, for each target group.
-   - S3: cost against ratio `r` by model and threshold rule, with the all-positive baseline.
-   - S4: AUC per held-out block against the S1 mean.
-3. Mark each of H1-H6 as supported or rejected using the rejection rules in `design.md`.
-4. Write the workshop deliverables: three scenarios with rationale, a comparison table (metric,
+1. Run the full design (omit `--seeds` and `--repeats`), then
+   `uv run --locked python plot.py <rundir> <figdir>`.
+2. Re-check H1-H6 against the rejection rules in `design.md`; H1 and H4 at 20:1 are near their limits.
+3. Write the workshop deliverables: three scenarios with rationale, a comparison table (metric,
    rewards, penalises, conclusion), one paragraph of interpretation per scenario, and a short
    reflection on which scenario to use clinically and why.
 
