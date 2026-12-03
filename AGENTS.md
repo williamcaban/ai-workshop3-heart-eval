@@ -95,7 +95,9 @@ Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`
 
 - Done: design, `run.py`, locked environment, initial run (`--seeds 30 --repeats 6`), `plot.py`,
   figures and provisional hypothesis verdicts in [results-n30/RESULTS.md](results-n30/RESULTS.md).
-- **Not done:** the full-size run and the written workshop deliverables.
+- Drafted: workshop deliverables in [DELIVERABLES.md](DELIVERABLES.md), based on the initial run;
+  the author has not yet reviewed them.
+- **Not done:** the full-size run.
 - This folder is its own public git repository. Do not add data, credentials, machine paths or
   personal details.
 
@@ -104,9 +106,7 @@ Arms: `clean` (zero cholesterol and blood pressure treated as missing) and `raw`
 1. Run the full design (omit `--seeds` and `--repeats`), then
    `uv run --locked python plot.py <rundir> <figdir>`.
 2. Re-check H1-H6 against the rejection rules in `design.md`; H1 and H4 at 20:1 are near their limits.
-3. Write the workshop deliverables: three scenarios with rationale, a comparison table (metric,
-   rewards, penalises, conclusion), one paragraph of interpretation per scenario, and a short
-   reflection on which scenario to use clinically and why.
+3. Update the numbers and verdicts quoted in `DELIVERABLES.md` from the full run.
 
 ## Rules for interpretation
 

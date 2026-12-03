@@ -25,6 +25,7 @@ only the evaluation design changes.
 
 ## More
 
+- [DELIVERABLES.md](DELIVERABLES.md): draft written interpretation (provisional)
 - [design.md](design.md): data profile, models, scenarios, hypotheses and limits
 - [AGENTS.md](AGENTS.md): how to run and continue the work
 
