@@ -1,0 +1,14 @@
+[project]
+name = "ai-workshop3-heart-eval"
+version = "0.1.0"
+description = "AI Workshop 3: how evaluation design changes conclusions"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.9.1",
+]
+
+[tool.uv]
+package = false
